@@ -1,767 +1,566 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cosmola Official Website</title>
-    <meta name="description" content="鳥井奏志による音楽プロジェクト「Cosmola」のオフィシャルウェブサイト。">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="京都を拠点に活動する、Torii Soshiによる音楽プロジェクト Cosmola のオフィシャルウェブサイト。">
+  <title>Cosmola — Official Website</title>
 
-    <style>
-        /* --- 1. Design Tokens & Grid Background --- */
-        :root {
-            --bg-color: #faf9f5;
-            --bg-color-rgba: rgba(250, 249, 245, 0.85);
-            --text-color: #111111;
-            --text-muted: #888888;
-            --accent-line: rgba(231, 76, 60, 0.4);
-            --font-main: "Helvetica Neue", Helvetica, Arial, "Yu Gothic", "YuGothic", "Hiragino Kaku Gothic ProN", sans-serif;
-        }
+  <!-- OGP / Twitter Card -->
+  <meta property="og:title" content="Cosmola — Official Website">
+  <meta property="og:description" content="京都を拠点に活動する、Torii Soshiによる音楽プロジェクト Cosmola のオフィシャルウェブサイト。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cosmola">
+  <meta property="og:locale" content="ja_JP">
+  <!-- 本番公開時に絶対URLへ差し替えてください -->
+  <meta property="og:image" content="image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@cosmola_43">
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <!-- Structured Data (MusicGroup) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicGroup",
+    "name": "Cosmola",
+    "alternateName": "コスモラ",
+    "description": "京都を拠点に活動する、Torii Soshiによる音楽プロジェクト。",
+    "foundingDate": "2024-07-27",
+    "foundingLocation": {
+      "@type": "Place",
+      "name": "Kyoto, Japan"
+    },
+    "member": {
+      "@type": "Person",
+      "name": "Torii Soshi"
+    },
+    "sameAs": [
+      "https://youtube.com/@cosmola_official",
+      "https://www.instagram.com/cosmola.jp",
+      "https://x.com/cosmola_43",
+      "https://www.tiktok.com/@cosmola4",
+      "https://www.tunecore.co.jp/artists/Cosmola"
+    ]
+  }
+  </script>
 
-        html {
-            scroll-behavior: smooth;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: var(--font-main);
-            line-height: 2;
-            letter-spacing: 0.12em;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        body {
-            position: relative;
-            overflow-x: hidden;
-            background-image: 
-                linear-gradient(rgba(0, 0, 0, 0.015) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 0, 0, 0.015) 1px, transparent 1px);
-            background-size: 40px 40px;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.025'/%3E%3C/svg%3E");
-            pointer-events: none;
-            z-index: 9999;
-        }
-
-        /* --- 2. Common Layout --- */
-        .container {
-            width: 100%;
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 8vw;
-        }
-
-        section {
-            padding: 160px 0;
-            position: relative;
-        }
-
-        .fade-in {
-            opacity: 0;
-            transform: translateY(40px);
-            filter: blur(4px);
-            transition: opacity 1.2s ease, transform 1.2s ease, filter 1.2s ease;
-            will-change: opacity, transform, filter;
-        }
-        .fade-in.active {
-            opacity: 1;
-            transform: translateY(0);
-            filter: blur(0);
-        }
-
-        /* --- 3. Typography --- */
-        .section-title {
-            font-size: 2rem;
-            margin-bottom: 80px;
-            font-weight: 500;
-            display: inline-block;
-            position: relative;
-            letter-spacing: 0.1em;
-        }
-
-        .section-title::after {
-            content: " .";
-            color: var(--accent-line);
-            font-size: 3rem;
-            position: absolute;
-            bottom: 4px;
-            right: -20px;
-            line-height: 0;
-        }
-
-        .sub-title {
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: 0.2em;
-            color: var(--text-muted);
-            margin-bottom: 24px;
-            text-transform: uppercase;
-        }
-
-        /* --- 4. Header & Navigation --- */
-        header {
-            position: fixed;
-            top: 0; left: 0; width: 100%;
-            padding: 25px 8vw;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            background-color: var(--bg-color-rgba);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border-bottom: 1px solid rgba(0, 0, 0, 0.02);
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: var(--text-color);
-            text-decoration: none;
-            letter-spacing: 0.03em;
-            line-height: 1;
-        }
-
-        .logo-icon {
-            width: 24px;
-            height: auto;
-            filter: brightness(0) contrast(100%);
-            object-fit: contain;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 30px;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: var(--text-color);
-            font-size: 0.75rem;
-            font-weight: 500;
-            letter-spacing: 0.15em;
-            transition: color 0.3s;
-        }
-        nav a:hover {
-            color: var(--text-muted);
-        }
-
-        /* --- 5. TOP Section --- */
-        #top {
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            position: relative;
-        }
-
-        .top-hero-box {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 100%;
-        }
-
-        .top-logo-image {
-            width: 320px;
-            height: auto;
-            display: block;
-            pointer-events: none;
-            filter: brightness(0) contrast(100%);
-        }
-
-        .scroll-hint {
-            position: absolute;
-            bottom: 60px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 15px;
-            letter-spacing: 0.15em;
-        }
-        
-        .scroll-hint::after {
-            content: "";
-            width: 1px; height: 40px;
-            background-color: var(--text-muted);
-            display: block;
-        }
-
-        /* --- 6. MOVIES Section --- */
-        .movie-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 100px 60px;
-        }
-
-        .movie-item:nth-child(odd) {
-            transform: translateY(50px);
-        }
-
-        .movie-link {
-            display: block;
-            text-decoration: none;
-            color: inherit;
-        }
-
-        .thumbnail-container {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            background-color: #eae9e5;
-            overflow: hidden;
-            margin-bottom: 20px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.03);
-        }
-
-        .thumbnail-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            filter: grayscale(20%);
-            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s;
-        }
-
-        .movie-link:hover .thumbnail-container img {
-            transform: scale(1.02);
-            filter: grayscale(0%);
-        }
-
-        .movie-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            padding: 0 4px;
-        }
-
-        .movie-name {
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
-
-        .movie-date {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            font-weight: 400;
-        }
-
-        /* --- 7. LIVE Section --- */
-        .live-group {
-            margin-bottom: 60px;
-        }
-
-        .live-list {
-            list-style: none;
-            max-width: 850px;
-        }
-
-        .live-item {
-            padding: 24px 0;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-            display: grid;
-            grid-template-columns: 160px 1fr;
-            gap: 30px;
-            align-items: baseline;
-        }
-
-        .live-date {
-            font-size: 0.85rem;
-            font-weight: 500;
-            letter-spacing: 0.1em;
-            color: var(--text-color);
-        }
-
-        .live-info {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .live-detail-title {
-            font-size: 0.95rem;
-            font-weight: 500;
-        }
-
-        .live-detail-venue {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            font-weight: 300;
-        }
-
-        .past-live-list .live-item {
-            padding: 16px 0;
-            opacity: 0.8;
-        }
-
-        .past-live-list .live-date {
-            color: var(--text-muted);
-        }
-
-        /* --- 8. ABOUT & BIOGRAPHY Section --- */
-        .about-wrapper {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 100px;
-            margin-bottom: 80px;
-        }
-
-        .about-box {
-            font-size: 0.85rem;
-            text-align: justify;
-            line-height: 2.2;
-        }
-
-        .about-box.jp {
-            font-weight: 300;
-        }
-
-        .about-box p {
-            margin-bottom: 30px;
-        }
-
-        .about-box.en {
-            color: var(--text-muted);
-            font-weight: 400;
-            letter-spacing: 0.08em;
-        }
-
-        /* Biography 表示 */
-        .bio-container {
-            margin-top: 60px;
-            padding-top: 60px;
-            border-top: 1px solid rgba(0, 0, 0, 0.06);
-            max-width: 850px;
-        }
-
-        .bio-list {
-            list-style: none;
-        }
-
-        .bio-item {
-            display: grid;
-            grid-template-columns: 120px 1fr;
-            gap: 20px;
-            padding: 16px 0;
-            font-size: 0.85rem;
-            border-bottom: 1px dashed rgba(0, 0, 0, 0.05);
-        }
-
-        .bio-date {
-            color: var(--text-muted);
-            font-weight: 400;
-            letter-spacing: 0.05em;
-        }
-
-        .bio-text {
-            font-weight: 300;
-            line-height: 1.8;
-        }
-
-        .bio-tag-release {
-            display: inline-block;
-            font-size: 0.65rem;
-            padding: 1px 6px;
-            margin-right: 8px;
-            border: 1px solid var(--text-muted);
-            color: var(--text-muted);
-            border-radius: 3px;
-            letter-spacing: 0.05em;
-            vertical-align: middle;
-        }
-
-        /* --- 9. LINKS Section --- */
-        .links-list {
-            list-style: none;
-            max-width: 500px;
-        }
-
-        .links-list li {
-            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-        }
-
-        .menu-link {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 25px 0;
-            text-decoration: none;
-            color: inherit;
-            transition: padding-left 0.3s ease;
-        }
-
-        .menu-link:hover {
-            padding-left: 10px;
-        }
-
-        .link-label {
-            font-size: 1.05rem;
-            font-weight: 500;
-        }
-
-        .link-url {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            letter-spacing: 0.05em;
-            font-weight: 400;
-        }
-
-        /* --- 10. Footer --- */
-        footer {
-            padding: 120px 0 60px;
-            text-align: center;
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            letter-spacing: 0.1em;
-            font-weight: 400;
-        }
-
-        /* --- 11. Responsive --- */
-        @media (max-width: 768px) {
-            header {
-                padding: 20px 6vw;
-            }
-            nav ul {
-                gap: 15px;
-            }
-            nav a {
-                font-size: 0.7rem;
-            }
-            section {
-                padding: 100px 0;
-            }
-            .top-logo-image {
-                width: 220px;
-            }
-            .movie-grid {
-                grid-template-columns: 1fr;
-                gap: 60px;
-            }
-            .movie-item:nth-child(odd) {
-                transform: translateY(0);
-            }
-            .about-wrapper {
-                grid-template-columns: 1fr;
-                gap: 60px;
-            }
-            .live-item {
-                grid-template-columns: 1fr;
-                gap: 6px;
-            }
-            .bio-item {
-                grid-template-columns: 1fr;
-                gap: 4px;
-            }
-        }
-    </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #faf9f5;
+      --ink: #171715;
+      --muted: #85847e;
+      --line: rgba(23,23,21,.13);
+      --accent: #c66d5d;
+      --mono: "DM Mono", monospace;
+      --sans: "Noto Sans JP", "Helvetica Neue", sans-serif;
+      --page: 1160px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; background: var(--paper); }
+    body {
+      color: var(--ink); background-color: var(--paper); font-family: var(--sans);
+      font-weight: 300; line-height: 1.9; letter-spacing: .055em; overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 20; opacity: .16;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .wrap { width: min(var(--page), 100%); margin: auto; padding-inline: clamp(22px, 7vw, 90px); }
+    header {
+      position: fixed; inset: 0 0 auto; z-index: 40; height: 76px; padding: 0 clamp(22px, 5vw, 68px);
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(250,249,245,.88); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(0,0,0,.055);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 600; font-size: 17px; letter-spacing: .025em; }
+    .brand img { width: 23px; height: 23px; object-fit: contain; filter: brightness(0); }
+    nav ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: clamp(13px, 2.4vw, 32px); list-style: none; }
+    nav a { text-decoration: none; font: 11px var(--mono); letter-spacing: .11em; transition: color .25s; }
+    nav a:hover, .text-link:hover { color: var(--accent); }
+    .hero { min-height: 100svh; display: grid; place-items: center; position: relative; text-align: center; padding-top: 76px; }
+    .hero-inner { display: flex; flex-direction: column; align-items: center; gap: 25px; }
+    .hero-logo { width: min(340px, 65vw); height: auto; filter: brightness(0); }
+    .hero-caption { font: 10px var(--mono); letter-spacing: .23em; color: var(--muted); }
+    .scroll { position: absolute; bottom: 45px; left: 50%; transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; color: var(--muted); font: 10px var(--mono); letter-spacing: .2em; }
+    .scroll::after { content: ""; width: 1px; height: 42px; background: var(--muted); }
+    section { padding: clamp(90px, 12vw, 155px) 0; border-top: 1px solid rgba(0,0,0,.045); }
+    .eyebrow { color: var(--muted); font: 10px var(--mono); letter-spacing: .2em; margin-bottom: 15px; }
+    .section-head { margin-bottom: 58px; }
+    h2 { font-size: clamp(30px, 4vw, 43px); line-height: 1.25; font-weight: 400; letter-spacing: .025em; }
+    h2::after { content: "."; color: var(--accent); margin-left: 3px; }
+    .news-list, .live-list, .bio-list, .links-list { list-style: none; }
+    .news-item, .live-item, .bio-item { display: grid; grid-template-columns: 145px 1fr; gap: 25px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .live-link { display: block; text-decoration: none; transition: padding-left .25s, color .25s; }
+    .live-link:hover { padding-left: 8px; color: var(--accent); }
+    .live-link:hover .live-venue, .live-link:hover .live-price { color: var(--accent); }
+    .date { color: var(--muted); font: 11px var(--mono); letter-spacing: .06em; white-space: nowrap; }
+    .news-title, .live-title { font-size: 14px; font-weight: 400; }
+    .news-title a { text-decoration: none; }
+    .news-title a:hover { color: var(--accent); }
+    .movie-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 78px 46px; }
+    .movie-card:nth-child(even) { transform: translateY(38px); }
+    .movie-card a { text-decoration: none; display: block; }
+    .thumb { aspect-ratio: 16/9; overflow: hidden; background: #e8e6df; margin-bottom: 15px; }
+    .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.78); transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .7s; }
+    .movie-card a:hover img { transform: scale(1.025); filter: saturate(1); }
+    .movie-meta { display: flex; justify-content: space-between; gap: 15px; align-items: baseline; }
+    .movie-name { font-size: 13px; font-weight: 400; }
+    .movie-year { color: var(--muted); font: 10px var(--mono); }
+    .subhead { margin: 0 0 20px; color: var(--muted); font: 11px var(--mono); letter-spacing: .18em; }
+    .live-group + .live-group { margin-top: 75px; }
+    .live-title { display: block; }
+    .live-venue { color: var(--muted); font-size: 12px; margin-top: 3px; }
+    .live-price { color: var(--muted); font-size: 11px; margin-top: 3px; }
+    .empty-state { color: var(--muted); font-size: 12px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(35px, 8vw, 100px); }
+    .about-copy p { font-size: 13px; line-height: 2.35; margin-bottom: 22px; }
+    .about-en { color: var(--muted); }
+    .bio { margin-top: 90px; padding-top: 55px; border-top: 1px solid var(--line); }
+    .bio-item { grid-template-columns: 125px 1fr; padding: 14px 0; }
+    .bio-text { font-size: 12px; line-height: 1.8; }
+    .tag { display: inline-block; border: 1px solid #aaa69e; color: var(--muted); border-radius: 2px; padding: 0 5px; margin-right: 8px; font: 9px var(--mono); letter-spacing: .05em; vertical-align: 1px; }
+    .links-list { max-width: 620px; }
+    .links-list li { border-bottom: 1px solid var(--line); }
+    .link-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; text-decoration: none; transition: padding .25s, color .25s; }
+    .link-row:hover { padding-left: 8px; color: var(--accent); }
+    .link-label { font-size: 14px; font-weight: 400; }
+    .link-handle { color: var(--muted); font: 10px var(--mono); letter-spacing: .04em; }
+    footer { padding: 75px 20px 45px; text-align: center; color: var(--muted); font: 10px var(--mono); letter-spacing: .1em; }
+    .fade { opacity: 0; transform: translateY(22px); filter: blur(2px); transition: opacity .9s ease, transform .9s ease, filter .9s ease; }
+    .fade.is-visible { opacity: 1; transform: none; filter: none; }
+    @media (max-width: 700px) {
+      header { height: 66px; padding-inline: 18px; }
+      .brand { font-size: 15px; }
+      nav ul { gap: 12px; }
+      nav a { font-size: 9px; letter-spacing: .04em; }
+      .hero { min-height: 92svh; }
+      .hero-logo { width: min(250px, 62vw); }
+      .scroll { bottom: 28px; }
+      .movie-grid { grid-template-columns: 1fr; gap: 43px; }
+      .movie-card:nth-child(even) { transform: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .news-item, .live-item, .bio-item { grid-template-columns: 1fr; gap: 5px; }
+      .date { font-size: 10px; }
+      .section-head { margin-bottom: 38px; }
+      .bio { margin-top: 65px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .fade { opacity: 1; transform: none; filter: none; }
+    }
+  </style>
 </head>
 <body>
+<header>
+  <a class="brand" href="#top"><img src="image.png" alt="">Cosmola</a>
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="#news">NEWS</a></li>
+      <li><a href="#movies">MOVIES</a></li>
+      <li><a href="#live">LIVE</a></li>
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#links">LINKS</a></li>
+    </ul>
+  </nav>
+</header>
 
-    <header>
-        <a href="#" class="logo">
-            <img src="image.png" alt="" class="logo-icon">
-            Cosmola
-        </a>
-        <nav>
-            <ul>
-                <li><a href="#movies">MOVIES</a></li>
-                <li><a href="#live">LIVE</a></li>
-                <li><a href="#about">ABOUT</a></li>
-                <li><a href="#links">LINKS</a></li>
-            </ul>
-        </nav>
-    </header>
+<main class="wrap">
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <img class="hero-logo" src="image.png" alt="Cosmola">
+      <p class="hero-caption">MUSIC / ART PROJECT — KYOTO, JAPAN</p>
+    </div>
+    <div class="scroll">SCROLL</div>
+  </section>
 
-    <main class="container">
-        <section id="top">
-            <div class="top-hero-box">
-                <img src="image.png" alt="Cosmola Logo" class="top-logo-image">
-            </div>
-            <div class="scroll-hint">SCROLL</div>
-        </section>
+  <section id="news">
+    <div class="section-head fade"><p class="eyebrow">01 — INFORMATION</p><h2>News</h2></div>
+    <ul class="news-list" id="news-list"></ul>
+  </section>
 
-        <section id="movies">
-            <h2 class="section-title fade-in">Movies</h2>
-            <div class="movie-grid" id="movie-grid">
-                <!-- JSで自動挿入されます -->
-            </div>
-        </section>
+  <section id="movies">
+    <div class="section-head fade"><p class="eyebrow">02 — AUDIOVISUAL WORKS</p><h2>Movies</h2></div>
+    <div class="movie-grid" id="movie-grid"></div>
+  </section>
 
-        <section id="live">
-            <h2 class="section-title fade-in">Live</h2>
-            
-            <div class="live-group fade-in">
-                <h3 class="sub-title">UPCOMING</h3>
-                <ul class="live-list" id="upcoming-live-list">
-                    <!-- JSで自動挿入されます -->
-                </ul>
-            </div>
+  <section id="live">
+    <div class="section-head fade"><p class="eyebrow">03 — ON STAGE</p><h2>Live</h2></div>
+    <div class="live-group fade">
+      <h3 class="subhead">UPCOMING</h3>
+      <ul class="live-list" id="upcoming-list"></ul>
+    </div>
+    <div class="live-group fade">
+      <h3 class="subhead">PAST LIVES</h3>
+      <ul class="live-list" id="past-list"></ul>
+    </div>
+  </section>
 
-            <div class="live-group fade-in">
-                <h3 class="sub-title">PAST LIVES</h3>
-                <ul class="live-list past-live-list" id="past-live-list">
-                    <!-- JSで自動挿入されます -->
-                </ul>
-            </div>
-        </section>
+  <section id="about">
+    <div class="section-head fade"><p class="eyebrow">04 — ABOUT THE PROJECT</p><h2>About</h2></div>
+    <div class="about-grid fade">
+      <div class="about-copy" id="about-jp"></div>
+      <div class="about-copy about-en" id="about-en"></div>
+    </div>
+    <div class="bio fade">
+      <h3 class="subhead">BIOGRAPHY</h3>
+      <ul class="bio-list" id="bio-list"></ul>
+    </div>
+  </section>
 
-        <section id="about">
-            <h2 class="section-title fade-in">About</h2>
-            <div class="about-wrapper fade-in">
-                <div class="about-box jp" id="about-jp">
-                    <!-- JSで自動挿入されます -->
-                </div>
-                <div class="about-box en" id="about-en">
-                    <!-- JSで自動挿入されます -->
-                </div>
-            </div>
+  <section id="links">
+    <div class="section-head fade"><p class="eyebrow">05 — FIND US</p><h2>Links</h2></div>
+    <ul class="links-list fade" id="links-list"></ul>
+  </section>
+</main>
 
-            <!-- Biography（経歴・リリース履歴） -->
-            <div class="bio-container fade-in">
-                <h3 class="sub-title">BIOGRAPHY</h3>
-                <ul class="bio-list" id="bio-list">
-                    <!-- JSで自動挿入されます -->
-                </ul>
-            </div>
-        </section>
+<footer>© <span id="year"></span> COSMOLA. ALL RIGHTS RESERVED.</footer>
 
-        <section id="links">
-            <h2 class="section-title fade-in">Links</h2>
-            <ul class="links-list fade-in" id="links-list">
-                <!-- JSで自動挿入されます -->
-            </ul>
-        </section>
-    </main>
+<script>
+// Googleスプレッドシート（統合CSV）連携設定
+const SHEET_CONFIG = {
+  csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vToME4h98WBOB5f3yXSkCiKhymwpS52V3Z0_dzYZGpVgnlNAx9wdwE_WejEXCqQWZWJY-MnATho2hzP/pub?gid=1436931338&single=true&output=csv",
+  timeoutMs: 8000,
+  showStatusOnError: true
+};
 
-    <footer>
-        <p>&copy; Cosmola. All Rights Reserved.</p>
-    </footer>
+// フォールバック用最小データ（CSV取得失敗・未設定時のみ使用）
+const FALLBACK_DATA = {
+  about: {
+    jp: [
+      "2024年より始動した、鳥井奏志による音楽プロジェクト「Cosmola」。",
+      "京都を拠点に活動。",
+      "楽曲制作だけでなく、映像やアートワーク、イラストも自身で手がけ、音とビジュアルの両面から作品を発表している。",
+      "愛や孤独、かなしみやよろこび。すべてのあいだにあるものを、音楽にする。それぞれ生きる、拙い宇宙たちへ。"
+    ],
+    en: [
+      "Cosmola is a music project by Soshi Torii, launched in 2024 and based in Kyoto, Japan.",
+      "Beyond music production, Cosmola creates their own videos, artwork, and illustrations, expressing their work through both sound and visuals.",
+      "Love and loneliness, sorrow and joy. Turning everything that exists in between into music. For all the imperfect universes, each living its own life."
+    ]
+  },
+  links: [
+    { label: "YouTube", url: "https://youtube.com/@cosmola_official", handle: "@cosmola_official" },
+    { label: "Instagram", url: "https://www.instagram.com/cosmola.jp", handle: "@cosmola.jp" },
+    { label: "X", url: "https://x.com/cosmola_43", handle: "@cosmola_43" },
+    { label: "TikTok", url: "https://www.tiktok.com/@cosmola4", handle: "@cosmola4" },
+    { label: "Streaming", url: "https://www.tunecore.co.jp/artists/Cosmola", handle: "Listen to Cosmola" },
+    { label: "Mail", url: "mailto:cosmola43@gmail.com", handle: "cosmola43@gmail.com" }
+  ],
+  lives: [
+    // UPCOMING
+    { date: "2027.01.08 [Fri]", title: "Live at Fireloop", venue: "寺田町 Fireloop", time: "OPEN 18:30 / START 19:00", url: "https://x.com/cosmola_43/status/2132475681431003267?Ki=eJLFpnoAl-wqnCOMcgU&s=46", news: true, newsTitle: "Live at 寺田町 Fireloop" },
+    { date: "2027.01.09 [Sat]", title: "アジアンカフェ Xanh", venue: "アジアンカフェ Xanh", time: "OPEN 16:00 / START 16:30", url: "https://x.com/cosmola_43/status/2139073518470119855?LW=HbLP12jIdMKEOF9sI9E&s=46", news: true, newsTitle: "新年の乾杯 — アジアンカフェ Xanh" },
+    { date: "2027.01.17 [Wed]", title: "ファンキーダイナマイトソウル", venue: "梅田シャングリラ（w/ THE SUNSHINE, Vultures, いたづら）", time: "OPEN 18:30 / START 19:00", url: "https://x.com/cosmola_43/status/2138963561552785767?I9=T1GN5WuishlIbZZOSjQ&s=46", news: true, newsTitle: "ファンキーダイナマイトソウル — 梅田シャングリラ" },
+    { date: "2027.02.03 [Wed]", title: "学生天国", venue: "関大前 TH-R HALL", time: "詳細後日", url: "" },
 
-    <script>
-        /* ========================================================
-           ★ 内容の変更・追加はここを編集するだけで完了します ★
-           ======================================================== */
-        const SITE_DATA = {
-            // お知らせ（NEWS）
-            news: [
-                { date: "2026.08.17", title: "New Single 『透明』 Music Video公開＆配信リリース", url: "https://youtu.be/S-Glr7eLOVE" },
-                { date: "2026.06.19", title: "RO JACK for ROCK IN JAPAN FESTIVAL 2026 音源審査通過", url: "#" },
-                { date: "2026.05.27", title: "「Cosmola BAND」始動のお知らせ", url: "#" }
-            ],
+    // PAST LIVES（過去分は自動でこちらに振り分けられます）
+    { date: "2026.11.21", venue: "harevutai — RO JACK for COUNTDOWN JAPAN 26/27 ファイナルライブ", url: "" },
+    { date: "2026.11.17", venue: "神戸VARIT. — 晩翠", url: "" },
+    { date: "2026.10.10", venue: "心斎橋CLAPPER — FM802 MINAMI WHEEL 2026", url: "" },
+    { date: "2026.10.08", venue: "OSAKA MUSE — 奢る舞けん茜 3rd Full Album Release Tour", url: "" },
+    { date: "2026.09.19", venue: "京都駅大階段ステージ — KSMA予選ライブ", url: "" },
+    { date: "2026.08.27", venue: "神戸VARIT. — 夏まつりライブ", url: "" },
+    { date: "2026.07.25", venue: "アジアンカフェ Xanh（大阪府寝屋川市）", url: "" },
+    { date: "2026.07.16", venue: "京都精華大学 — SUMMER LIVE 2026", url: "" },
+    { date: "2026.06.13", venue: "箕面キューズモール — 努フェスタ第13回", url: "" },
+    { date: "2026.06.06", venue: "寝屋川VINTAGE — ネヤドラ×バンコミ&ユニコミライブ2026", url: "" },
+    { date: "2026.05.24", venue: "長岡京 — 青春ツナグフェス2026", url: "" }
+  ],
+  news: [
+    { date: "2027.01.01", title: "Single「少年のつづき」配信リリース", url: "https://youtu.be/KFSzQkMg_hA" },
+    { date: "2026.10.25", title: "KAKERU × Cosmola「日々の窓」配信リリース", url: "https://linkco.re/vGSzVXTx" },
+    { date: "2026.10.14", title: "Single「やさしさ」配信リリース", url: "https://youtu.be/YpZATaNFBHU" }
+  ],
+  movies: [
+    { id: "KFSzQkMg_hA", title: "少年のつづき", year: "2027" },
+    { id: "tD-vjAn6osA", title: "日々の窓", year: "2026" },
+    { id: "YpZATaNFBHU", title: "やさしさ", year: "2026" },
+    { id: "S-Glr7eLOVE", title: "透明", year: "2026" },
+    { id: "zziAfqSmduA", title: "浮かんでいく", year: "2026" },
+    { id: "CoN44OQPSfA", title: "色と空", year: "2026" },
+    { id: "DnAiLao3xys", title: "ユーモア", year: "2026" },
+    { id: "uI4FEgn-kqY", title: "夢の街", year: "2026" },
+    { id: "zRv5Z22nWKY", title: "さよならのこと（Live）", year: "2026" },
+    { id: "5XsAZQmzic8", title: "命脈のそばで", year: "2025" },
+    { id: "m9yZburGZN4", title: "光の束", year: "2025" },
+    { id: "5MKTHnYW-5c", title: "夏が泡になって", year: "2025" },
+    { id: "P-oefu3LUBo", title: "時間旅行", year: "2025" },
+    { id: "ov349mugmqA", title: "今日もまた", year: "2025" },
+    { id: "IYKufzuH1U8", title: "雪が溶けても", year: "2024" },
+    { id: "fopMJkR7His", title: "あの夏のせい", year: "2024" }
+  ],
+  biography: [
+    { date: "2005.05.18", text: "鳥井奏志 誕生" },
+    { date: "2023.06", text: "TEENS ROCK IN HIGASHIOSAKA 第2回近畿地区大会 優勝" },
+    { date: "2023.08", text: "第20回 TEENS ROCK 2023 GP FINAL IN HITACHINAKA ファイナル出場" },
+    { date: "2023.09", text: "U20 全国オンライン音楽コンテスト2023 DTM部門 金賞" },
+    { date: "2023.09", text: "第3回 全国高校軽音楽部大会 we are SNEAKER AGES オリジナルソングコンテスト 優秀賞" },
+    { date: "2023.09", text: "高校生ライブ MUSIC DAYS 2023 ワイルドカード バンド部 最優秀賞（FINAL出場）" },
+    { date: "2024.07.27", text: "Project “Cosmola” 始動" },
+    { date: "2024.08.24", text: "DTM甲子園2024 金賞" },
+    { date: "2024.09.23", text: "Single「あの夏のせい」リリース", release: true },
+    { date: "2024.12.26", text: "Single「雪が溶けても」リリース", release: true },
+    { date: "2025.03.21", text: "Single「今日もまた」リリース", release: true },
+    { date: "2025.07.28", text: "Single「時間旅行」リリース", release: true },
+    { date: "2025.09.24", text: "Single「夏が泡になって」リリース", release: true },
+    { date: "2025.11.03", text: "Single「光の束」リリース", release: true },
+    { date: "2025.11.25", text: "Single「命脈のそばで」リリース", release: true },
+    { date: "2026.03.26", text: "Single「夢の街」リリース", release: true },
+    { date: "2026.03.29", text: "Single「ユーモア」リリース", release: true },
+    { date: "2026.04.29", text: "Single「色と空」リリース", release: true },
+    { date: "2026.05.27", text: "ライブサポートクルーとともに活動を開始" },
+    { date: "2026.05.29", text: "Single「浮かんでいく」リリース", release: true },
+    { date: "2026.06.19", text: "RO JACK for ROCK IN JAPAN FESTIVAL 2026 音源審査通過" },
+    { date: "2026.08.15", text: "DTM甲子園2026 金賞" },
+    { date: "2026.08.17", text: "Single「透明」リリース", release: true },
+    { date: "2026.10.14", text: "Single「やさしさ」リリース", release: true },
+    { date: "2026.10.25", text: "KAKERU × Cosmola「日々の窓」リリース", release: true },
+    { date: "2026.11.21", text: "RO JACK for COUNTDOWN JAPAN 26/27 ファイナルライブ出演" },
+    { date: "2027.01.01", text: "Single「少年のつづき」リリース", release: true }
+  ]
+};
 
-            // ディスクグラフィー（DISCOGRAPHY）
-            discography: [
-                { title: "やさしさ", type: "Single", releaseDate: "2026.10.14", cover: "https://youtu.be/YpZATaNFBHU/maxresdefault.jpg", url: "https://youtu.be/YpZATaNFBHU" },
-                { title: "透明", type: "Single", releaseDate: "2026.08.17", cover: "https://img.youtube.com/vi/S-Glr7eLOVE/maxresdefault.jpg", url: "https://youtu.be/S-Glr7eLOVE" },
-                { title: "浮かんでいく", type: "Single", releaseDate: "2026.05.29", cover: "https://img.youtube.com/vi/zziAfqSmduA/maxresdefault.jpg", url: "#" },
-                { title: "色と空", type: "Single", releaseDate: "2026.04.29", cover: "https://img.youtube.com/vi/CoN44OQPSfA/maxresdefault.jpg", url: "#" },
-                { title: "ユーモア", type: "Single", releaseDate: "2026.03.29", cover: "https://img.youtube.com/vi/DnAiLao3xys/maxresdefault.jpg", url: "#" }
-            ],
+const ESCAPE_MAP = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ESCAPE_MAP[c]);
+const toBool = v => /^(true|1|yes|y|on|○|〇)$/i.test(String(v ?? "").trim());
+const isHttpUrl = u => /^https?:\/\//i.test(String(u ?? "").trim());
 
-            // 動画リスト（新しい順）
-            movies: [
-                { id: "YpZATaNFBHU", title: "やさしさ", year: "2026" },
-                { id: "S-Glr7eLOVE", title: "透明", year: "2026" },
-                { id: "zziAfqSmduA", title: "浮かんでいく", year: "2026" },
-                { id: "CoN44OQPSfA", title: "色と空", year: "2026" },
-                { id: "DnAiLao3xys", title: "ユーモア", year: "2026" },
-                { id: "uI4FEgn-kqY", title: "夢の街", year: "2026" },
-                { id: "zRv5Z22nWKY", title: "さよならのこと（Live）", year: "2026" },
-                { id: "5XsAZQmzic8", title: "命脈のそばで", year: "2025" },
-                { id: "m9yZburGZN4", title: "光の束", year: "2025" },
-                { id: "5MKTHnYW-5c", title: "夏が泡になって", year: "2025" },
-                { id: "P-oefu3LUBo", title: "時間旅行", year: "2025" },
-                { id: "ov349mugmqA", title: "今日もまた", year: "2025" },
-                { id: "IYKufzuH1U8", title: "雪が溶けても", year: "2024" },
-                { id: "fopMJkR7His", title: "あの夏のせい", year: "2024" }
-            ],
+const dateCache = new Map();
+const parseDateValue = str => {
+  const key = String(str ?? "");
+  if (dateCache.has(key)) return dateCache.get(key);
+  const m = key.match(/(\d{4})[./-](\d{1,2})(?:[./-](\d{1,2}))?/);
+  const val = m ? Number(m[1]) * 10000 + Number(m[2]) * 100 + Number(m[3] || 0) : 0;
+  dateCache.set(key, val);
+  return val;
+};
 
-            // ライブスケジュール（UPCOMING）
-            upcomingLives: [
-                {
-                    date: "2026.11.1 [Thu]",
-                    title: "木野祭2026",
-                    venue: "京都精華大学",
-                    time: "15:30〜",
-　　　　　　　　　　　　price:"free!無料です"
-                },
-                {
-                    date: "2026.11.17 [Thu]",
-                    title: "晩翠",
-                    venue: "神戸VARIT. ",
-                    time: "19:30〜",
-　　　　　　　　　　　　price:"ADV. ¥2,000 / 学割 ¥1,000"
-                }
-            ],
+const formatShortDate = str => {
+  const s = String(str ?? "").trim();
+  const m = s.match(/(\d{4})[./-](\d{1,2})(?:[./-](\d{1,2}))?/);
+  if (!m) return s;
+  const y = m[1];
+  const mo = m[2].padStart(2, "0");
+  return m[3] ? `${y}.${mo}.${m[3].padStart(2, "0")}` : `${y}.${mo}`;
+};
 
-            // 過去のライブ（PAST LIVES）
-            pastLives: [
-                { date: "2026.10.10", venue: "心斎橋CLAPPER.Maxell presents FM802 MINAMI WHEEL 2026" },
-                { date: "2026.10.08", venue: "OSAKA MUSE.奢る舞けん茜 3rd Full Album Release Tour" },
-                { date: "2026.09.19", venue: "京都駅大階段ステージ.KSMA予選ライブ" },
-                { date: "2026.08.27", venue: "神戸VARIT.夏まつりライブ" },
-                { date: "2026.07.25", venue: "アジアンカフェXanh（大阪府寝屋川市）" },
-                { date: "2026.07.16", venue: "京都精華大学 SUMMER LIVE 2026" },
-                { date: "2026.06.13", venue: "箕面キューズモール 努フェスタ第13回" },
-                { date: "2026.06.06", venue: "寝屋川VINTAGE（ネヤドラ×バンコミ&ユニコミライブ2026）" },
-                { date: "2026.05.24", venue: "長岡京 青春ツナグフェス2026" }
-            ],
+const extractYouTubeId = input => {
+  const s = String(input ?? "").trim();
+  const m = s.match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : s;
+};
 
-            // プロフィールテキスト
-            about: {
-                jp: [
-                    "2024年より始動した、鳥井奏志による音楽プロジェクト「Cosmola」。",
-                    "京都を拠点に活動。",
-                    "楽曲制作だけでなく、映像やアートワーク、イラストも自身で手がけ、音とビジュアルの両面から作品を発表している。",
-                    "愛や孤独、かなしみやよろこび。すべてのあいだにあるものを、音楽にする。それぞれ生きる、拙い宇宙たちへ。"
-                ],
-                en: [
-                    "Cosmola is a music project by Soshi Torii, launched in 2024 and based in Kyoto, Japan.",
-                    "Beyond music production, Cosmola creates their own videos, artwork, and illustrations, expressing their work through both sound and visuals.",,
-                    "Love and loneliness, sorrow and joy. Turning everything that exists in between into music. For all the imperfect universes, each living its own life."
-                ]
-            },
+// RFC4180準拠の軽量CSVパーサー
+function parseCSV(text) {
+  const rows = [];
+  let row = [], cur = "", quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i], next = text[i + 1];
+    if (quoted) {
+      if (ch === '"' && next === '"') { cur += '"'; i++; }
+      else if (ch === '"') quoted = false;
+      else cur += ch;
+    } else if (ch === '"') {
+      quoted = true;
+    } else if (ch === ",") {
+      row.push(cur.trim()); cur = "";
+    } else if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && next === "\n") i++;
+      row.push(cur.trim());
+      if (row.some(Boolean)) rows.push(row);
+      row = []; cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  if (cur || row.length) {
+    row.push(cur.trim());
+    if (row.some(Boolean)) rows.push(row);
+  }
+  if (rows.length < 2) return [];
+  const headers = rows[0].map(h => h.replace(/^\uFEFF/, "").trim().toLowerCase());
+  return rows.slice(1).map(cols => Object.fromEntries(headers.map((h, i) => [h, cols[i] ?? ""])));
+}
 
-            // 経歴・楽曲リリース履歴（BIOGRAPHY）
-            biography: [
-                { date: "2005.05.18", text: "鳥井 奏志 誕生" },
-                { date: "2023.06", text: "TEENS ROCK IN HIGASHIOSAKA 第2回近畿地区大会 優勝" },
-                { date: "2023.08", text: "第20回 TEENS ROCK 2023 GP FINAL IN HITACHINAKA ファイナル出場" },
-                { date: "2023.09", text: "U20 全国オンライン音楽コンテスト2023 DTM部門 金賞" },
-                { date: "2023.09", text: "第3回 全国高校 軽音楽部大会 we are SNEAKER AGES オリジナルソングコンテスト 優秀賞" },
-                { date: "2023.09", text: "高校生ライブ MUSIC DAYS 2023 ワイルドカード バンド部 最優秀賞（FINAL出場）" },
-                { date: "2024.07.27", text: "Project \"Cosmola\" 始動" },
-                { date: "2024.08.24", text: "DTM甲子園2024 金賞" },
-                { date: "2024.09.03", text: "1st Single 『あの夏のせい』 リリース", isRelease: true },
-                { date: "2024.12.26", text: "Single 『雪が溶けても』 リリース", isRelease: true },
-                { date: "2025.03.21", text: "Single 『今日もまた』 リリース", isRelease: true },
-                { date: "2025.07.28", text: "Single 『時間旅行』 リリース", isRelease: true },
-                { date: "2025.09.14", text: "Single 『夏が泡になって』 リリース", isRelease: true },
-                { date: "2025.11.03", text: "Single 『光の束』 リリース", isRelease: true },
-                { date: "2025.11.25", text: "Single 『命脈のそばで』 リリース", isRelease: true },
-                { date: "2026.03.26", text: "Single 『夢の街』 リリース", isRelease: true },
-                { date: "2026.03.29", text: "Single 『ユーモア』 リリース", isRelease: true },
-                { date: "2026.04.29", text: "Single 『色と空』 リリース", isRelease: true },
-                { date: "2026.05.27", text: "「Cosmola BAND」 始動" },
-                { date: "2026.05.29", text: "Single 『浮かんでいく』 リリース", isRelease: true },
-                { date: "2026.06.19", text: "RO JACK for ROCK IN JAPAN FESTIVAL 2026 音源審査通過" },
-                { date: "2026.08.15", text: "DTM甲子園2026 金賞" },
-                { date: "2026.08.17", text: "Single 『透明』 リリース", isRelease: true },
-                { date: "2026.10.14", text: "Single 『やさしさ』 リリース", isRelease: true }
-            ],
+async function fetchSheetRows(url, timeoutMs) {
+  if (!url) return { rows: null, reason: "no_url" };
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const sep = url.includes("?") ? "&" : "?";
+    const res = await fetch(`${url}${sep}_t=${Date.now()}`, { cache: "no-store", signal: controller.signal });
+    if (!res.ok) return { rows: null, reason: `http_${res.status}` };
+    const text = await res.text();
+    const rows = parseCSV(text);
+    if (!rows.length) return { rows: null, reason: "empty_csv" };
+    return { rows, reason: "ok" };
+  } catch (err) {
+    return { rows: null, reason: err?.name === "AbortError" ? "timeout" : "network_error" };
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
-            // 外部リンク・SNS
-            links: [
-                { label: "YouTube", url: "https://youtube.com/@cosmola_official", displayUrl: "@cosmola_official" },
-                { label: "Instagram", url: "https://www.instagram.com/cosmola.jp", displayUrl: "@cosmola.jp" },
-                { label: "X", url: "https://x.com/cosmola_43", displayUrl: "@cosmola_43" },
-                { label: "TikTok", url: "https://www.tiktok.com/@cosmola4", displayUrl: "@cosmola4" },
-                { label: "Mail", url: "mailto:cosmola43@gmail.com", displayUrl: "cosmola43@gmail.com" }
-            ]
-        };
+function normalizeSheetRows(rows) {
+  const out = { lives: [], news: [], movies: [], biography: [], aboutJp: [], aboutEn: [], links: [] };
+  for (const r of rows) {
+    const type = String(r.type ?? "").trim().toLowerCase();
+    const date = String(r.date ?? "").trim();
+    const title = String(r.title ?? "").trim();
+    const venue = String(r.venue ?? "").trim();
+    const time = String(r.time ?? "").trim();
+    const url = String(r.url ?? "").trim();
+    const youtubeId = String(r.youtubeid ?? r.youtube_id ?? r.id ?? "").trim();
+    const isNews = toBool(r.news);
+    const newsTitle = String(r.newstitle ?? r.news_title ?? "").trim();
+    const year = (date.match(/\d{4}/) || [""])[0];
 
-        /* ========================================================
-           画面自動生成ロジック（編集不要）
-           ======================================================== */
-        document.addEventListener('DOMContentLoaded', () => {
-            // 1. Movies生成
-            const movieGrid = document.getElementById('movie-grid');
-            movieGrid.innerHTML = SITE_DATA.movies.map(movie => `
-                <div class="movie-item fade-in">
-                    <a href="https://youtu.be/${movie.id}" target="_blank" rel="noopener noreferrer" class="movie-link">
-                        <div class="thumbnail-container">
-                            <img src="https://img.youtube.com/vi/${movie.id}/maxresdefault.jpg" alt="${movie.title}">
-                        </div>
-                        <div class="movie-meta">
-                            <span class="movie-name">${movie.title}</span>
-                            <span class="movie-date">${movie.year}</span>
-                        </div>
-                    </a>
-                </div>
-            `).join('');
-
-            // 2. Live (Upcoming) 生成
-            const upcomingList = document.getElementById('upcoming-live-list');
-            if (SITE_DATA.upcomingLives.length === 0) {
-                upcomingList.innerHTML = '<li style="color:var(--text-muted); font-size:0.85rem;">現在予定されているライブはありません。</li>';
-            } else {
-                upcomingList.innerHTML = SITE_DATA.upcomingLives.map(live => `
-                    <li class="live-item">
-                        <div class="live-date">${live.date}</div>
-                        <div class="live-info">
-                            <div class="live-detail-title">${live.title}</div>
-                            <div class="live-detail-venue">${live.venue} ${live.time ? ' / ' + live.time : ''}</div>
-                        </div>
-                    </li>
-                `).join('');
-            }
-
-            // 3. Live (Past) 生成
-            const pastList = document.getElementById('past-live-list');
-            pastList.innerHTML = SITE_DATA.pastLives.map(live => `
-                <li class="live-item">
-                    <div class="live-date">${live.date}</div>
-                    <div class="live-info">
-                        <div class="live-detail-venue">${live.venue}</div>
-                    </div>
-                </li>
-            `).join('');
-
-            // 4. About本文生成
-            document.getElementById('about-jp').innerHTML = SITE_DATA.about.jp.map(p => `<p>${p}</p>`).join('');
-            document.getElementById('about-en').innerHTML = SITE_DATA.about.en.map(p => `<p>${p}</p>`).join('');
-
-            // 5. Biography生成
-            const bioList = document.getElementById('bio-list');
-            bioList.innerHTML = SITE_DATA.biography.map(item => `
-                <li class="bio-item">
-                    <span class="bio-date">${item.date}</span>
-                    <span class="bio-text">
-                        ${item.isRelease ? '<span class="bio-tag-release">RELEASE</span>' : ''}${item.text}
-                    </span>
-                </li>
-            `).join('');
-
-            // 6. Links生成
-            document.getElementById('links-list').innerHTML = SITE_DATA.links.map(link => `
-                <li>
-                    <a href="${link.url}" ${link.url.startsWith('mailto:') ? '' : 'target="_blank" rel="noopener noreferrer"'} class="menu-link">
-                        <span class="link-label">${link.label}</span>
-                        <span class="link-url">${link.displayUrl}</span>
-                    </a>
-                </li>
-            `).join('');
-
-            // スクロールフェードインのアニメーション
-            const fadeElements = document.querySelectorAll('.fade-in');
-            const observer = new IntersectionObserver((entries, obs) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                        obs.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            fadeElements.forEach(el => observer.observe(el));
+    if (type === "live") {
+      out.lives.push({ date, title, venue, time, url, news: isNews, newsTitle });
+    } else if (type === "release") {
+      const displayTitle = title.includes("「") ? title : `Single「${title}」リリース`;
+      const cleanTitle = title.replace(/^Single「|」リリース$/g, "");
+      if (youtubeId) out.movies.push({ id: youtubeId, title: cleanTitle || title, year });
+      if (date || title) out.biography.push({ date, text: displayTitle, release: true });
+      if (isNews) {
+        out.news.push({
+          date: formatShortDate(date),
+          title: newsTitle || displayTitle.replace(/リリース$/, "配信リリース"),
+          url: url || (youtubeId ? `https://youtu.be/${extractYouTubeId(youtubeId)}` : "")
         });
-    </script>
+      }
+    } else if (type === "movie") {
+      if (youtubeId) out.movies.push({ id: youtubeId, title, year });
+    } else if (type === "news") {
+      out.news.push({ date: formatShortDate(date), title, url });
+    } else if (type === "bio") {
+      out.biography.push({ date, text: title, release: toBool(r.release) });
+    } else if (type === "about_jp" || type === "about-jp") {
+      if (title) out.aboutJp.push(title);
+    } else if (type === "about_en" || type === "about-en") {
+      if (title) out.aboutEn.push(title);
+    } else if (type === "link" || type === "links") {
+      if (title && url) out.links.push({ label: title, url, handle: venue || time || url });
+    }
+  }
+  return out;
+}
+
+function renderStatusBadge(reason) {
+  if (!SHEET_CONFIG.showStatusOnError || reason === "ok") return;
+  const el = document.createElement("button");
+  el.type = "button";
+  el.textContent = `Sheet fallback (${reason}) ×`;
+  el.title = "クリックで閉じる";
+  el.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:60;padding:6px 10px;border:0;border-radius:4px;background:rgba(23,23,21,.86);color:#faf9f5;font:10px/1.4 var(--mono);cursor:pointer;";
+  el.addEventListener("click", () => el.remove(), { once: true });
+  setTimeout(() => el.remove(), 12000);
+  document.body.appendChild(el);
+}
+
+function renderLivesList(items, past = false) {
+  return items.map(item => {
+    const body = `<div>${past ? "" : `<span class="live-title">${esc(item.title)}</span>`}<div class="live-venue">${esc(item.venue)}</div>${!past && item.time ? `<div class="live-price">${esc(item.time)}</div>` : ""}</div>`;
+    const link = isHttpUrl(item.url) ? `<a class="live-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${body}</a>` : body;
+    return `<li class="live-item"><span class="date">${esc(item.date)}</span>${link}</li>`;
+  }).join("");
+}
+
+function initFadeObserver() {
+  const targets = document.querySelectorAll(".fade");
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach(el => el.classList.add("is-visible"));
+    return;
+  }
+  const obs = new IntersectionObserver((entries, o) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add("is-visible");
+      o.unobserve(e.target);
+    }
+  }, { threshold: 0.05, rootMargin: "0px 0px -40px 0px" });
+  targets.forEach(el => obs.observe(el));
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  const now = new Date();
+  document.getElementById("year").textContent = now.getFullYear();
+  const todayVal = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+
+  const { rows, reason } = await fetchSheetRows(SHEET_CONFIG.csvUrl, SHEET_CONFIG.timeoutMs);
+  const data = rows ? normalizeSheetRows(rows) : FALLBACK_DATA;
+  if (!rows) renderStatusBadge(reason);
+
+  // LIVE
+  const upcoming = data.lives.filter(i => parseDateValue(i.date) >= todayVal).sort((a, b) => parseDateValue(a.date) - parseDateValue(b.date));
+  const past = data.lives.filter(i => parseDateValue(i.date) < todayVal).sort((a, b) => parseDateValue(b.date) - parseDateValue(a.date));
+  document.getElementById("upcoming-list").innerHTML = upcoming.length
+    ? renderLivesList(upcoming, false)
+    : '<li class="empty-state">予定されているライブはありません。</li>';
+  document.getElementById("past-list").innerHTML = past.length
+    ? renderLivesList(past, true)
+    : '<li class="empty-state">過去のライブ履歴はありません。</li>';
+
+  // NEWS（lives の news=true も統合し、重複を除外）
+  const liveNews = data.lives.filter(i => i.news).map(i => ({
+    date: formatShortDate(i.date),
+    title: i.newsTitle || `${i.title} — ${i.venue}`,
+    url: i.url || "#live"
+  }));
+  const seenNews = new Set();
+  const allNews = [...data.news, ...liveNews]
+    .filter(item => {
+      const key = `${item.date}|${item.title}`;
+      if (seenNews.has(key)) return false;
+      seenNews.add(key);
+      return true;
+    })
+    .sort((a, b) => parseDateValue(b.date) - parseDateValue(a.date));
+  document.getElementById("news-list").innerHTML = allNews.length
+    ? allNews.map(item => {
+        const hasLink = item.url && item.url !== "#";
+        const attrs = hasLink && !item.url.startsWith("#") ? ' target="_blank" rel="noopener noreferrer"' : "";
+        const content = hasLink ? `<a href="${esc(item.url)}"${attrs}>${esc(item.title)}</a>` : esc(item.title);
+        return `<li class="news-item"><span class="date">${esc(item.date)}</span><span class="news-title">${content}</span></li>`;
+      }).join("")
+    : '<li class="empty-state">お知らせはありません。</li>';
+
+  // MOVIES
+  document.getElementById("movie-grid").innerHTML = data.movies.length
+    ? data.movies.map(movie => {
+        const vid = extractYouTubeId(movie.id);
+        return `<article class="movie-card fade"><a href="https://youtu.be/${encodeURIComponent(vid)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(movie.title)}をYouTubeで見る"><div class="thumb"><img loading="lazy" src="https://img.youtube.com/vi/${encodeURIComponent(vid)}/hqdefault.jpg" alt="${esc(movie.title)}"></div><div class="movie-meta"><span class="movie-name">${esc(movie.title)}</span><span class="movie-year">${esc(movie.year)}</span></div></a></article>`;
+      }).join("")
+    : '<p class="empty-state">映像作品はありません。</p>';
+
+  // ABOUT & BIOGRAPHY（CSVに about_jp / about_en があればそちらを優先）
+  const aboutJp = (data.aboutJp && data.aboutJp.length) ? data.aboutJp : FALLBACK_DATA.about.jp;
+  const aboutEn = (data.aboutEn && data.aboutEn.length) ? data.aboutEn : FALLBACK_DATA.about.en;
+  document.getElementById("about-jp").innerHTML = aboutJp.map(p => `<p>${esc(p)}</p>`).join("");
+  document.getElementById("about-en").innerHTML = aboutEn.map(p => `<p>${esc(p)}</p>`).join("");
+  const sortedBio = [...data.biography].sort((a, b) => parseDateValue(a.date) - parseDateValue(b.date));
+  document.getElementById("bio-list").innerHTML = sortedBio.length
+    ? sortedBio.map(item => `<li class="bio-item"><span class="date">${esc(item.date)}</span><span class="bio-text">${item.release ? '<span class="tag">RELEASE</span>' : ""}${esc(item.text)}</span></li>`).join("")
+    : '<li class="empty-state">バイオグラフィはありません。</li>';
+
+  // LINKS（CSVに link 行があればそちらを優先）
+  const linksData = (data.links && data.links.length) ? data.links : FALLBACK_DATA.links;
+  document.getElementById("links-list").innerHTML = linksData.map(item => {
+    const attrs = item.url.startsWith("mailto:") ? "" : ' target="_blank" rel="noopener noreferrer"';
+    return `<li><a class="link-row" href="${esc(item.url)}"${attrs}><span class="link-label">${esc(item.label)}</span><span class="link-handle">${esc(item.handle)}</span></a></li>`;
+  }).join("");
+
+  initFadeObserver();
+});
+</script>
 </body>
 </html>
